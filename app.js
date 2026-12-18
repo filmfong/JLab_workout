@@ -14,7 +14,12 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.currentSession) return parsed;
+        if (parsed && parsed.currentSession) {
+          if (!parsed.geminiModel || parsed.geminiModel === 'gemini-2.5-flash' || parsed.geminiModel === 'gemini-2.5-pro') {
+            parsed.geminiModel = 'gemini-3.5-flash-lite';
+          }
+          return parsed;
+        }
       }
     } catch (e) {
       console.warn('Failed to parse saved state, using seed.', e);
@@ -455,7 +460,7 @@
       return localFallbackReply(userText);
     }
 
-    const model = state.geminiModel || 'gemini-2.5-flash';
+    const model = state.geminiModel || 'gemini-3.5-flash-lite';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
     const recentMsgs = state.chatHistory.slice(-8).map((m) => ({
@@ -572,7 +577,7 @@
     renderCalcPlates();
     updateAiBadge();
     document.getElementById('gemini-key-input').value = state.geminiKey || '';
-    document.getElementById('gemini-model-select').value = state.geminiModel || 'gemini-2.5-flash';
+    document.getElementById('gemini-model-select').value = state.geminiModel || 'gemini-3.5-flash-lite';
   }
 
   // --- Event Bindings ---

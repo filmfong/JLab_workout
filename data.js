@@ -182,7 +182,7 @@ window.createSeedState = function createSeedState() {
     streak: 4,
     lastSessionDate: '2026-12-18',
     geminiKey: '',
-    geminiModel: 'gemini-2.5-flash',
+    geminiModel: 'gemini-3.5-flash-lite',
     customExercises: {}, // { exId: { name, tip, type } } สำหรับปรับท่าให้เหมาะกับตัวเอง
     warmupDone: {},
     currentSession: {
