@@ -463,10 +463,35 @@
     const model = state.geminiModel || 'gemini-3.5-flash-lite';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    const recentMsgs = state.chatHistory.slice(-8).map((m) => ({
-      role: m.role === 'user' ? 'user' : 'model',
-      parts: [{ text: m.text }]
-    }));
+    // Build valid alternating user/model turns ending with 'user' (exclude loading placeholder)
+    const rawTurns = state.chatHistory
+      .filter((m) => m.text && m.text !== 'กำลังประเมินข้อมูล...' && !m.text.startsWith('⚠️ เชื่อมต่อ Gemini ไม่สำเร็จ'))
+      .slice(-10)
+      .map((m) => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+
+    // Ensure first turn is 'user'
+    while (rawTurns.length > 0 && rawTurns[0].role !== 'user') {
+      rawTurns.shift();
+    }
+
+    // Merge consecutive same-role turns so user/model strictly alternate
+    const recentMsgs = [];
+    for (const turn of rawTurns) {
+      const prev = recentMsgs[recentMsgs.length - 1];
+      if (prev && prev.role === turn.role) {
+        prev.parts[0].text += '\n' + turn.parts[0].text;
+      } else {
+        recentMsgs.push(turn);
+      }
+    }
+
+    // Ensure last turn is 'user'
+    if (recentMsgs.length === 0 || recentMsgs[recentMsgs.length - 1].role !== 'user') {
+      recentMsgs.push({ role: 'user', parts: [{ text: userText }] });
+    }
 
     const payload = {
       systemInstruction: {
