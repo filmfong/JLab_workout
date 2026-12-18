@@ -2,1014 +2,361 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JLab — 5-Day Home Workout Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>JLab Workout — AI Coach & Progress Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0a0a0a;
-      --card: #171717;
-      --inset: #222222;
-      --ink: #fafafa;
-      --body: #d4d4d4;
-      --muted: #a3a3a3;
-      --hairline: #262626;
-      --blue: #4da8e8;
-      --orange: #ea580c;
-      --green: #10b981;
-      --font-sans: "IBM Plex Sans Thai", system-ui, sans-serif;
-      --font-mono: "JetBrains Mono", monospace;
-    }
-
-    body.light {
-      --bg: #fafafa;
-      --card: #ffffff;
-      --inset: #f2f2f2;
-      --ink: #111111;
-      --body: #3d3d3a;
-      --muted: #6c6a64;
-      --hairline: #e5e5e5;
-      --blue: #1d6fa5;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--body);
-      line-height: 1.5;
-      padding-bottom: 110px;
-      transition: background-color 0.2s, color 0.2s;
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Header */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-mark {
-      background: var(--ink);
-      color: var(--bg);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 14px;
-      padding: 5px 10px;
-    }
-
-    .title-block h1 {
-      font-size: 18px;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .title-block span {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .btn-mono {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 7px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--hairline);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .btn-mono:hover { border-color: var(--orange); }
-
-    /* Goal Bar */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 8px;
-      padding: 16px;
-    }
-
-    .goal-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--blue);
-      text-transform: uppercase;
-    }
-
-    .weight-track {
-      height: 8px;
-      background: var(--inset);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .weight-fill {
-      height: 100%;
-      background: var(--orange);
-      transition: width 0.3s ease;
-    }
-
-    /* Day Selector */
-    .day-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 600px) {
-      .day-tabs { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .day-btn {
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      padding: 10px 8px;
-      color: var(--muted);
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s;
-    }
-    .day-btn:hover { border-color: var(--blue); }
-    .day-btn.active {
-      border-color: var(--orange);
-      background: rgba(234, 88, 12, 0.12);
-      color: var(--ink);
-    }
-    .day-btn .d-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--orange);
-      display: block;
-    }
-    .day-btn .d-name {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .day-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .day-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--ink);
-      border-left: 4px solid var(--orange);
-      padding-left: 12px;
-    }
-
-    .day-sub {
-      font-size: 13px;
-      color: var(--muted);
-      padding-left: 16px;
-    }
-
-    /* Warmup / Cooldown */
-    .phase-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .phase-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      padding: 8px 10px;
-      background: var(--inset);
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .phase-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--blue);
-      cursor: pointer;
-    }
-
-    .phase-item.done span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    /* Exercises */
-    .ex-card {
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 8px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .ex-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .ex-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .ex-cue {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .equip-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: var(--inset);
-      color: var(--blue);
-      border: 1px solid var(--hairline);
-      white-space: nowrap;
-    }
-
-    .sets-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .set-row {
-      display: grid;
-      grid-template-columns: 74px 1fr 1fr auto;
-      gap: 8px;
-      align-items: center;
-      background: var(--inset);
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-    }
-
-    .set-row.done {
-      border-color: rgba(16, 185, 129, 0.4);
-      opacity: 0.78;
-    }
-
-    @media (max-width: 520px) {
-      .set-row { grid-template-columns: 64px 1fr 1fr; }
-      .set-row .set-rest-btn { grid-column: 1 / -1; }
-    }
-
-    .set-check-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .set-check-label input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--orange);
-      cursor: pointer;
-    }
-
-    .input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 4px;
-      padding: 4px 8px;
-    }
-
-    .input-wrap input {
-      width: 100%;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .input-wrap span {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .set-rest-btn {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--hairline);
-      background: var(--card);
-      color: var(--orange);
-      cursor: pointer;
-    }
-    .set-rest-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
-
-    /* Quick Log */
-    .log-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .fatigue-pills {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .f-pill {
-      flex: 1;
-      padding: 8px 0;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: 6px;
-      border: 1px solid var(--hairline);
-      background: var(--inset);
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .f-pill.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-    }
-
-    .btn-primary {
-      background: var(--orange);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 12px 18px;
-      font-family: var(--font-sans);
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary:hover { opacity: 0.92; }
-
-    .btn-complete {
-      background: var(--green);
-      color: #052e16;
-    }
-
-    /* History */
-    .history-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 200px;
-      overflow-y: auto;
-    }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 8px 10px;
-      background: var(--inset);
-      border-radius: 4px;
-    }
-
-    /* Sticky Rest Timer */
-    .timer-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border-top: 2px solid var(--hairline);
-      padding: 10px 16px;
-      z-index: 50;
-      transition: background-color 0.2s, border-color 0.2s;
-    }
-
-    .timer-bar.running { border-top-color: var(--orange); }
-    .timer-bar.done-flash {
-      background: var(--orange);
-      color: #ffffff;
-    }
-
-    .timer-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .timer-display {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--ink);
-      min-width: 96px;
-    }
-    .timer-bar.done-flash .timer-display { color: #fff; }
-
-    .timer-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .t-btn {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--hairline);
-      background: var(--inset);
-      color: var(--ink);
-      cursor: pointer;
-    }
-    .t-btn:hover { border-color: var(--orange); }
-    .t-btn.accent { background: var(--orange); color: #fff; border-color: var(--orange); }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <!-- Topbar -->
-    <header class="topbar">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
       <div class="brand">
-        <div class="logo-mark">JLAB</div>
-        <div class="title-block">
-          <h1>Home Calisthenics Tracker</h1>
-          <span>5-DAY SPLIT // BULK 60 → 65 KG</span>
+        <span class="brand-badge">JLAB</span>
+        <div>
+          <h1 class="brand-title">WORKOUT LAB</h1>
+          <p class="brand-sub" id="header-sub">Home Gym 100% · ≤60 min · 59→65 kg</p>
         </div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button class="btn-mono" id="autoTimerBtn" type="button">AUTO-REST: ON</button>
-        <button class="btn-mono" id="themeBtn" type="button">LIGHT / DARK</button>
+      <div class="header-actions">
+        <div class="streak-pill" title="Active Streak">
+          <span class="streak-dot"></span>
+          <span id="streak-count" class="mono">0</span>D
+        </div>
+        <button id="btn-mvw" class="btn-mvw" type="button" title="โหมด Minimum Viable Workout 5 นาที">
+          5m MVW
+        </button>
       </div>
     </header>
 
-    <!-- Weight Goal Progress -->
-    <section class="card">
-      <div class="goal-row">
-        <div>
-          <span class="eyebrow">LEAN BULK TARGET</span>
-          <div style="font-size:15px; font-weight:700; color:var(--ink);" id="weightLabel">60.0 kg / 65.0 kg</div>
-        </div>
-        <div style="font-family:var(--font-mono); font-size:12px; color:var(--muted);" id="cycleLabel">
-          CURRENT CYCLE: DAY 1
-        </div>
-      </div>
-      <div class="weight-track">
-        <div class="weight-fill" id="weightFill" style="width:0%"></div>
-      </div>
+    <!-- Coach Alert Banner -->
+    <section id="coach-banner" class="coach-banner">
+      <div class="coach-banner-tag mono">COACH // CHECK-IN</div>
+      <p id="coach-banner-text" class="coach-banner-msg">
+        "เล่นได้แล้ว ถ้าไม่มาเตรียมเริ่มนับ 1 ใหม่เลย" — วันนี้เล่น Day ไหนครับ?
+      </p>
+      <div class="day-selector" id="day-selector"></div>
     </section>
 
-    <!-- Day Selector -->
-    <div>
-      <div class="day-tabs" id="dayTabs"></div>
-      <div class="day-actions">
-        <div>
-          <div class="day-title" id="dayTitle"></div>
-          <div class="day-sub" id="daySub"></div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-mono" id="restDayBtn" type="button">REST DAY (SHIFT)</button>
-          <button class="btn-mono" id="resetChecksBtn" type="button">CLEAR CHECKS</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Warm-up -->
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="eyebrow">WARM-UP // 3 MINS</span>
-        <button class="set-rest-btn" type="button" onclick="startTimer(180)">⏱ 3:00</button>
-      </div>
-      <div class="phase-box" id="warmupBox"></div>
-    </section>
-
-    <!-- Main Exercises -->
-    <div id="exercisesBox" style="display:flex; flex-direction:column; gap:12px;"></div>
-
-    <!-- Cool-down -->
-    <section class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span class="eyebrow">COOL-DOWN // 2 MINS</span>
-        <button class="set-rest-btn" type="button" onclick="startTimer(120)">⏱ 2:00</button>
-      </div>
-      <div class="phase-box" id="cooldownBox"></div>
-    </section>
-
-    <!-- Daily Quick Log -->
-    <section class="card">
-      <span class="eyebrow">DAILY QUICK LOG</span>
-      <div class="log-grid">
-        <div>
-          <div style="font-size:13px; color:var(--muted); margin-bottom:6px;">น้ำหนักตัววันนี้ (kg)</div>
-          <div class="input-wrap" style="padding:8px 10px;">
-            <input type="number" step="0.1" id="weightInput" placeholder="60.0" />
-            <span>KG</span>
+    <!-- Main Views -->
+    <main class="main-content">
+      <!-- TAB 1: TRAIN -->
+      <section id="view-train" class="tab-view active">
+        <!-- Session 60-Min Cap + Rest/Hang Timer -->
+        <div class="timer-bar">
+          <div class="session-cap-row">
+            <span class="mono-eyebrow">SESSION CAP: ≤ 60 MIN</span>
+            <div class="session-cap-ctrl">
+              <span id="session-elapsed" class="mono text-blue">00:00 / 60:00</span>
+              <button type="button" id="btn-session-timer" class="btn-ghost-xs">เริ่มจับเวลา</button>
+            </div>
+          </div>
+          <div class="timer-display">
+            <span class="timer-label mono" id="timer-mode-label">REST / HANG TIMER</span>
+            <span class="timer-clock mono" id="timer-clock">00:00</span>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="btn-chip" data-timer="hang" data-sec="20">Hang 20s</button>
+            <button type="button" class="btn-chip" data-timer="rest" data-sec="60">Rest 60s</button>
+            <button type="button" class="btn-chip" data-timer="rest" data-sec="90">Rest 90s</button>
+            <button type="button" id="btn-timer-stop" class="btn-chip danger hidden">Stop</button>
           </div>
         </div>
-        <div>
-          <div style="font-size:13px; color:var(--muted);">ระดับความล้า (1 = สบาย, 5 = หมดแรง)</div>
-          <div class="fatigue-pills" id="fatiguePills"></div>
-        </div>
-      </div>
-      <div style="margin-top:12px;">
-        <div class="input-wrap" style="padding:8px 10px;">
-          <input type="text" id="noteInput" placeholder="โน้ตเพิ่มเติม (เช่น วันนี้ดึงข้อโฟกัสหลังดีมาก)..." />
-        </div>
-      </div>
-      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-primary btn-complete" id="completeDayBtn" type="button" style="flex:1;">
-          ✓ WORKOUT COMPLETED (ไป Day ถัดไป)
-        </button>
-      </div>
 
-      <div class="history-list" id="historyList"></div>
-    </section>
+        <!-- Warm-up 5-7 Min Collapsible -->
+        <details class="warmup-box" open>
+          <summary class="warmup-summary">
+            <span class="mono-eyebrow">WARM-UP // 5-7 MIN (สำคัญมาก)</span>
+            <span id="warmup-progress" class="mono">0/3</span>
+          </summary>
+          <div id="warmup-list" class="warmup-list"></div>
+        </details>
+
+        <!-- Active Day Info -->
+        <div class="section-head">
+          <div>
+            <span class="mono-eyebrow" id="active-day-code">DAY 5 // UPPER BODY</span>
+            <h2 id="active-day-title">Upper Body รวม (กระตุ้นซ้ำ)</h2>
+          </div>
+          <button type="button" id="btn-finish-session" class="btn-primary-sm">จบเซสชัน</button>
+        </div>
+
+        <!-- Exercise List -->
+        <div id="exercise-list" class="exercise-list"></div>
+      </section>
+
+      <!-- TAB 2: COACH AI -->
+      <section id="view-coach" class="tab-view">
+        <div class="coach-status-bar">
+          <div>
+            <span class="mono-eyebrow">AI COACH // GEMINI BYOK</span>
+            <span id="ai-connection-badge" class="status-pill offline">Offline Rule Mode</span>
+          </div>
+          <button type="button" id="btn-clear-chat" class="btn-ghost-xs">ล้างแชท</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <!-- Quick Prompts -->
+        <div class="quick-prompts" id="quick-prompts">
+          <button type="button" class="quick-chip" data-prompt="ท่าล่าสุดที่เล่นรู้สึกไม่โดนกล้ามเนื้อเป้าหมายเลย ช่วยปรับฟอร์มหรือเสนอท่าอื่นที่โดนชิ้นนี้ล้วนๆ แทนให้หน่อยครับ">ท่านี้ไม่โดนกล้ามเนื้อ</button>
+          <button type="button" class="quick-chip" data-prompt="เล่นบน Power Tower แล้วนิ้ว/Forearm หมดแรงก่อนโดนหลัง ขอท่าเน้นหลังล้วนๆ ที่ไม่โหลดนิ้วมาเสริมหรือเปลี่ยนแทนหน่อยครับ">Power Tower นิ้วล้าก่อนหลัง</button>
+          <button type="button" class="quick-chip" data-prompt="วันนี้เหนื่อยจากงาน/มีธุระ อยากขยับวันพัก (Rest Day) ขึ้นมาวันนี้แล้วเลื่อนคิววันเล่นออกไป จัดแผนให้ไม่เสียจังหวะหน่อยครับ">เหนื่อย ขอขยับวันพัก</button>
+          <button type="button" class="quick-chip" data-prompt="วันนี้มีเวลาจำกัด ไม่อยากให้เกิน 1 ชั่วโมง ช่วยตัดเซตหรือรวบ Superset ให้จบไวแต่ยังได้ผลทีครับ">จัดเวลาให้จบใน 1 ชม.</button>
+          <button type="button" class="quick-chip" data-prompt="วันนี้ใจล้ามาก ขอโหมด Minimum Viable Workout 5 นาที เพื่อรักษา Streak ครับ">ขอโหมด MVW 5 นาที</button>
+        </div>
+
+        <form id="chat-form" class="chat-input-bar">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="พิมพ์บอกโค้ช (เช่น Chin-up ได้ 5 ครั้ง นิ้วล้าแล้ว)..."
+            autocomplete="off"
+          />
+          <button type="submit" id="btn-send-chat" class="btn-send">ส่ง</button>
+        </form>
+      </section>
+
+      <!-- TAB 3: HISTORY & SETUP -->
+      <section id="view-history" class="tab-view">
+        <!-- Plate Calculator Quick Reference -->
+        <div class="card">
+          <div class="card-head">
+            <span class="mono-eyebrow">EQUIPMENT // PLATE BUILDER</span>
+            <h3>ตัวช่วยจัดแผ่นดัมเบล (ต่อข้าง)</h3>
+          </div>
+          <p class="muted-sm">แผ่นที่มี: <code>1.25 kg</code> · <code>1.5 kg</code> · <code>2 kg</code> (ปรับรวมเป็น กก./ข้าง)</p>
+          <div class="plate-calc-grid">
+            <div class="plate-stepper">
+              <span>2.0 kg</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" data-plate="2" data-delta="-1">-</button>
+                <strong id="calc-p2" class="mono">0</strong>
+                <button type="button" class="step-btn" data-plate="2" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="plate-stepper">
+              <span>1.5 kg</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" data-plate="1.5" data-delta="-1">-</button>
+                <strong id="calc-p15" class="mono">0</strong>
+                <button type="button" class="step-btn" data-plate="1.5" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="plate-stepper">
+              <span>1.25 kg</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="step-btn" data-plate="1.25" data-delta="-1">-</button>
+                <strong id="calc-p125" class="mono">0</strong>
+                <button type="button" class="step-btn" data-plate="1.25" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="plate-result-box">
+            <span>น้ำหนักแผ่นต่อข้าง:</span>
+            <strong id="calc-total" class="mono text-blue">0 kg</strong>
+          </div>
+        </div>
+
+        <!-- Gemini API Settings -->
+        <div class="card">
+          <div class="card-head">
+            <span class="mono-eyebrow">AI ENGINE // SETTINGS</span>
+            <h3>ตั้งค่า Gemini API (เก็บในเครื่องเท่านั้น)</h3>
+          </div>
+          <div class="form-group">
+            <label for="gemini-key-input">Gemini API Key (AIza...)</label>
+            <div class="input-row">
+              <input type="password" id="gemini-key-input" placeholder="วาง API Key ที่นี่..." />
+              <button type="button" id="btn-save-key" class="btn-primary-sm">บันทึก</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="gemini-model-select">โมเดล</label>
+            <select id="gemini-model-select">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (เร็ว ประหยัด แนะนำระหว่างเล่น)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (วิเคราะห์ลึก)</option>
+            </select>
+          </div>
+          <p class="muted-xs">Key ถูกเก็บใน <code>localStorage</code> ของเบราว์เซอร์นี้เท่านั้น ไม่ถูกส่งขึ้น GitHub</p>
+        </div>
+
+        <!-- Progress History -->
+        <div class="card">
+          <div class="card-head">
+            <span class="mono-eyebrow">PROGRESS // LOGBOOK</span>
+            <h3>ประวัติการฝึกย้อนหลัง</h3>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
+
+        <!-- Backup & Reset -->
+        <div class="card">
+          <div class="card-head">
+            <span class="mono-eyebrow">DATA // PORTABILITY</span>
+            <h3>สำรองข้อมูล (JSON)</h3>
+          </div>
+          <div class="backup-actions">
+            <button type="button" id="btn-export-json" class="btn-outline">Export JSON</button>
+            <label class="btn-outline file-label">
+              Import JSON
+              <input type="file" id="input-import-json" accept="application/json" hidden />
+            </label>
+            <button type="button" id="btn-reset-data" class="btn-danger-outline">รีเซ็ตเป็นค่าเริ่มต้น</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-tab="train">
+        <span class="nav-icon">⚡</span>
+        <span>Train</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="coach">
+        <span class="nav-icon">🤖</span>
+        <span>Coach AI</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="history">
+        <span class="nav-icon">📊</span>
+        <span>History & Setup</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- Sticky Rest Timer -->
-  <div class="timer-bar" id="timerBar">
-    <div class="timer-inner">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <span class="eyebrow" style="color:var(--orange);">REST TIMER</span>
-        <div class="timer-display" id="timerDisplay">01:00</div>
+  <!-- Set Logger Modal -->
+  <div id="log-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="mono-eyebrow" id="modal-ex-type">EXERCISE LOG</span>
+          <h3 id="modal-ex-name">Chin-ups</h3>
+        </div>
+        <button type="button" id="btn-close-modal" class="btn-ghost-xs">✕</button>
       </div>
-      <div class="timer-btns">
-        <button class="t-btn" type="button" onclick="startTimer(45)">45s</button>
-        <button class="t-btn accent" type="button" onclick="startTimer(60)">60s</button>
-        <button class="t-btn" type="button" onclick="startTimer(90)">90s</button>
-        <button class="t-btn" type="button" onclick="addTimer(15)">+15s</button>
-        <button class="t-btn" type="button" onclick="stopTimer()">STOP</button>
-      </div>
+
+      <form id="log-set-form">
+        <input type="hidden" id="modal-ex-id" />
+
+        <!-- Dumbbell Plate Selector (shown only for dumbbell exercises) -->
+        <div id="modal-plate-section" class="modal-section hidden">
+          <label class="section-label">จัดแผ่นน้ำหนักต่อข้าง (1.25 / 1.5 / 2 kg)</label>
+          <div class="plate-calc-grid compact">
+            <div class="plate-stepper">
+              <span>2 kg</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="m-step-btn" data-plate="2" data-delta="-1">-</button>
+                <strong id="m-p2" class="mono">0</strong>
+                <button type="button" class="m-step-btn" data-plate="2" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="plate-stepper">
+              <span>1.5 kg</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="m-step-btn" data-plate="1.5" data-delta="-1">-</button>
+                <strong id="m-p15" class="mono">0</strong>
+                <button type="button" class="m-step-btn" data-plate="1.5" data-delta="1">+</button>
+              </div>
+            </div>
+            <div class="plate-stepper">
+              <span>1.25 kg</span>
+              <div class="stepper-ctrl">
+                <button type="button" class="m-step-btn" data-plate="1.25" data-delta="-1">-</button>
+                <strong id="m-p125" class="mono">0</strong>
+                <button type="button" class="m-step-btn" data-plate="1.25" data-delta="1">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="plate-summary mono" id="modal-plate-summary">0 kg/ข้าง (ไม่มีแผ่น)</div>
+        </div>
+
+        <!-- Reps / Seconds -->
+        <div class="modal-row">
+          <div class="form-group">
+            <label for="modal-reps" id="modal-reps-label">จำนวนครั้ง (Reps)</label>
+            <input type="number" id="modal-reps" min="1" max="200" value="8" required />
+          </div>
+          <div class="form-group">
+            <label for="modal-feel">อาการ / ฟอร์ม</label>
+            <select id="modal-feel">
+              <option value="solid">ฟอร์มเป๊ะ โดนกล้ามเนื้อเป้าหมาย</option>
+              <option value="hard">หนักตึงกำลังดี (1-2 RIR)</option>
+              <option value="not_hit">ไม่ค่อยโดนกล้ามเนื้อชิ้นนี้ (อยากปรับท่า)</option>
+              <option value="forearm">นิ้ว / Forearm ล้าก่อน</option>
+              <option value="pain">เจ็บข้อ / ควรหยุด</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-note">โน้ตสั้นๆ (ถ้ามี)</label>
+          <input type="text" id="modal-note" placeholder="เช่น บีบสะบักชัดขึ้น, คางไม่พ้นบาร์..." />
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary-full">บันทึกเซต</button>
+          <button type="button" id="btn-save-and-ask" class="btn-spark-full">บันทึก + ส่งให้ Coach AI</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <script>
-    const PROGRAM = [
-      {
-        day: 1,
-        short: "Pull",
-        title: "Day 1: Pull (Back + Biceps + Forearms)",
-        sub: "โฟกัสดึงข้อ, หลัง, หน้าแขน และแรงบีบมือ",
-        warmup: [
-          "Shoulder circles (หมุนหัวไหล่หน้า-หลัง 30 วิ)",
-          "Band pull-aparts (ดึงยางยืดเหลืองกางอก 15 ครั้ง)",
-          "Scapular hangs (โหนบาร์ปล่อยตัวเกร็งสะบัก 20–30 วิ)"
-        ],
-        exercises: [
-          { id: "d1e1", name: "Pull-ups / Inverted Rows", equip: "Power Tower", cue: "ดึงอกเข้าหาบาร์ บีบสะบักลง (ถ้าหมดแรงต่อ Negative)", sets: 3, defReps: "6-8", defWt: "BW", rest: 90 },
-          { id: "d1e2", name: "Resistance Band Rows", equip: "Yellow Band", cue: "คล้องเสา/เท้า ดึงศอกแนบลำตัว ค้าง 1 วิ", sets: 3, defReps: "12-15", defWt: "Band", rest: 60 },
-          { id: "d1e3", name: "Dumbbell Bicep Curls", equip: "Dumbbells", cue: "ศอกนิ่ง ไม่เหวี่ยงตัว คุมจังหวะลงช้าๆ", sets: 3, defReps: "10-12", defWt: "5.5", rest: 60 },
-          { id: "d1e4", name: "R-Shaped Hand Gripper Holds", equip: "Hand Gripper", cue: "บีบค้างไว้ให้สุดแล้วคลายช้าๆ ทีละข้าง", sets: 3, defReps: "20s", defWt: "Grip", rest: 45 }
-        ],
-        cooldown: [
-          "Lat Stretch (โหนจับเสายืดสีข้าง ข้างละ 30 วิ)",
-          "Forearm & Bicep Stretch (เหยียดแขนดัดฝ่ามือ 30 วิ)"
-        ]
-      },
-      {
-        day: 2,
-        short: "Legs & Jump",
-        title: "Day 2: Legs & Explosiveness",
-        sub: "สร้างกล้ามเนื้อขา + แรงระเบิดการกระโดดบาสเกตบอล",
-        warmup: [
-          "Leg swings (แกว่งขาหน้า-หลัง / ซ้าย-ขวา ข้างละ 15 ครั้ง)",
-          "Bodyweight squats (สควอทตัวเปล่าช้าๆ 15 ครั้ง)",
-          "Ankle mobility (โยกข้อเท้าดันเข่าไปหน้า ข้างละ 30 วิ)"
-        ],
-        exercises: [
-          { id: "d2e1", name: "Bulgarian Split Squats / Goblet Squats", equip: "Dumbbells", cue: "ทิ้งน้ำหนักลงส้นเท้าหน้า อกตั้งตรง", sets: 3, defReps: "10/ข้าง", defWt: "7", rest: 90 },
-          { id: "d2e2", name: "Romanian Deadlifts (RDL)", equip: "Dumbbells", cue: "พับสะโพกไปหลัง หลังตรง ตึงแฮมสตริง", sets: 3, defReps: "10-12", defWt: "9", rest: 75 },
-          { id: "d2e3", name: "Jump Squats / Two-foot Jump Drills", equip: "Floor / Mat", cue: "ระเบิดแรงถีบตัวขึ้นสูงสุด ลงพื้นนิ่มๆ ย่อเข่ารับ", sets: 3, defReps: "8", defWt: "BW", rest: 90 },
-          { id: "d2e4", name: "Single/Double Leg Calf Raises", equip: "Floor / DB", cue: "เขย่งสุดปลายเท้า ค้างบน 1 วิ ลงช้าๆ", sets: 3, defReps: "15-20", defWt: "5.5", rest: 45 }
-        ],
-        cooldown: [
-          "Quad Stretch (ดึงข้อเท้าไปด้านหลัง ข้างละ 30 วิ)",
-          "Hamstring & Calf Stretch (ก้มแตะปลายเท้า 45 วิ)"
-        ]
-      },
-      {
-        day: 3,
-        short: "Push",
-        title: "Day 3: Push (Chest + Shoulders + Triceps)",
-        sub: "อก, หัวไหล่ และหลังแขน",
-        warmup: [
-          "Arm circles (หมุนแขนกว้าง 30 วิ)",
-          "Wall push-ups (วิดพื้นกับกำแพงกระตุ้นหัวไหล่ 15 ครั้ง)",
-          "Wrist mobility (หมุนและกดยืดข้อมือ 30 วิ)"
-        ],
-        exercises: [
-          { id: "d3e1", name: "Dips / Decline Push-ups", equip: "Power Tower", cue: "โน้มตัวไปหน้านิดหน่อยเพื่อโดนอกล่าง ศอกกาง ~45°", sets: 3, defReps: "8-10", defWt: "BW", rest: 90 },
-          { id: "d3e2", name: "Standard / Weighted Push-ups", equip: "Floor / Mat", cue: "แกนกลางเกร็งตรง แตะอกเกือบถึงพื้นแล้วดัน", sets: 3, defReps: "12-15", defWt: "BW", rest: 60 },
-          { id: "d3e3", name: "Dumbbell Overhead Press", equip: "Dumbbells", cue: "เกร็งท้องไม่แอ่นหลัง ดันขึ้นเหนือหัวตรงๆ", sets: 3, defReps: "10-12", defWt: "5.5", rest: 60 },
-          { id: "d3e4", name: "Dumbbell Lateral Raises", equip: "Dumbbells", cue: "ยกแขนออกด้านข้างระดับไหล่ ศอกงอนิดๆ", sets: 3, defReps: "12-15", defWt: "3.5", rest: 45 }
-        ],
-        cooldown: [
-          "Doorway Chest Stretch (กางแขนยันเสายืดหน้าอก 45 วิ)",
-          "Overhead Triceps Stretch (พับแขนหลังหัว ข้างละ 30 วิ)"
-        ]
-      },
-      {
-        day: 4,
-        short: "Core & Mob",
-        title: "Day 4: Core & Mobility",
-        sub: "แกนกลางลำตัว, หลังล่าง และความยืดหยุ่นข้อต่อ",
-        warmup: [
-          "Cat-Cow (โก่งหลัง-แอ่นหลัง 10 ครั้ง)",
-          "World's Greatest Stretch (ก้าวยาวบิดตัว ข้างละ 5 ครั้ง)",
-          "Wrist & Ankle circles (หมุนข้อมือ-ข้อเท้า ข้างละ 15 วิ)"
-        ],
-        exercises: [
-          { id: "d4e1", name: "Dead Bug (หรือ Alternating Leg Lowering)", equip: "Exercise Mat", cue: "หลังล่างกดติดพื้นตลอด! เอามือสอดใต้สะโพกได้ถ้าหลังแอ่น", sets: 3, defReps: "12", defWt: "BW", rest: 60 },
-          { id: "d4e2", name: "Plank (เกร็งแกนกลาง)", equip: "Exercise Mat", cue: "ขมิบก้น เกร็งหน้าท้อง ตัวตรงเป็นไม้กระดาน (35-45s)", sets: 3, defReps: "40s", defWt: "BW", rest: 60 },
-          { id: "d4e3", name: "Bird Dog", equip: "Exercise Mat", cue: "เหยียดแขน-ขาตรงข้าม ค้าง 1 วิ สะโพกไม่เอียง", sets: 3, defReps: "8-10/ข้าง", defWt: "BW", rest: 45 }
-        ],
-        cooldown: [
-          "Child's Pose (ท่าเด็กหมอบยืดหลัง 30–45 วิ)",
-          "Figure-4 Stretch (นอนไขว่ห้างดึงเข่ายืดสะโพก ข้างละ 30 วิ)"
-        ]
-      },
-      {
-        day: 5,
-        short: "Upper Total",
-        title: "Day 5: Upper Body Total",
-        sub: "กระตุ้นกล้ามเนื้อช่วงบนซ้ำอีกรอบ (Hypertrophy & Pump)",
-        warmup: [
-          "Full upper-body dynamic stretch (แกว่งแขน+บิดลำตัว 90 วิ)",
-          "Light band pull-aparts & dislocates (ยางยืดเหลือง 90 วิ)"
-        ],
-        exercises: [
-          { id: "d5e1", name: "Chin-ups (จับหงายมือ)", equip: "Power Tower", cue: "ดึงคางพ้นบาร์ เน้นหลังล่าง+หน้าแขน", sets: 3, defReps: "6-8", defWt: "BW", rest: 90 },
-          { id: "d5e2", name: "Incline / Regular Push-ups", equip: "Floor / Mat", cue: "จังหวะลง 2 วิ ดันขึ้นไว เอาแรงปั๊ม", sets: 3, defReps: "15", defWt: "BW", rest: 60 },
-          { id: "d5e3", name: "One-Arm Dumbbell Rows", equip: "Dumbbells", cue: "ยันมือกับเข่า/เก้าอี้ ดึงศอกเฉียงเข้าสะโพก", sets: 3, defReps: "10-12/ข้าง", defWt: "7", rest: 60 },
-          { id: "d5e4", name: "Shoulder Press + Lateral Raise Superset", equip: "Dumbbells", cue: "ดันหัวไหล่เสร็จแล้วต่อยกข้างทันที ไม่พักระหว่าง 2 ท่า", sets: 3, defReps: "10+10", defWt: "3.5", rest: 75 }
-        ],
-        cooldown: [
-          "Chest & Shoulder Stretch (ยืดอกและหัวไหล่ 60 วิ)",
-          "Deep Breathing Recovery (หายใจเข้าลึก-ออกยาว 60 วิ)"
-        ]
-      }
-    ];
-
-    const STORE_KEY = "jlab_workout_v1";
-    let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
-      activeDay: 1,
-      autoTimer: true,
-      lightMode: false,
-      weight: 60.0,
-      fatigue: 3,
-      sets: {},
-      phases: {},
-      history: []
-    };
-
-    function save() {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-    }
-
-    // Theme
-    if (state.lightMode) document.body.classList.add("light");
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      state.lightMode = !state.lightMode;
-      document.body.classList.toggle("light", state.lightMode);
-      save();
-    });
-
-    // Auto Timer toggle
-    function renderAutoBtn() {
-      document.getElementById("autoTimerBtn").textContent = `AUTO-REST: ${state.autoTimer ? "ON" : "OFF"}`;
-    }
-    document.getElementById("autoTimerBtn").addEventListener("click", () => {
-      state.autoTimer = !state.autoTimer;
-      renderAutoBtn();
-      save();
-    });
-    renderAutoBtn();
-
-    // Weight Progress
-    function renderWeightProgress() {
-      const w = parseFloat(state.weight) || 60;
-      const pct = Math.max(0, Math.min(100, ((w - 60) / 5) * 100));
-      document.getElementById("weightLabel").textContent = `${w.toFixed(1)} kg / 65.0 kg`;
-      document.getElementById("weightFill").style.width = `${pct}%`;
-      document.getElementById("weightInput").value = w;
-      document.getElementById("cycleLabel").textContent = `CURRENT CYCLE: DAY ${state.activeDay}`;
-    }
-
-    document.getElementById("weightInput").addEventListener("input", (e) => {
-      state.weight = parseFloat(e.target.value) || 60;
-      save();
-      renderWeightProgress();
-    });
-
-    // Fatigue Pills
-    function renderFatigue() {
-      const box = document.getElementById("fatiguePills");
-      box.innerHTML = "";
-      [1, 2, 3, 4, 5].forEach(n => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `f-pill ${state.fatigue === n ? "active" : ""}`;
-        b.textContent = n;
-        b.onclick = () => { state.fatigue = n; save(); renderFatigue(); };
-        box.appendChild(b);
-      });
-    }
-
-    // Render Day
-    function renderDay() {
-      const tabs = document.getElementById("dayTabs");
-      tabs.innerHTML = "";
-      PROGRAM.forEach(p => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `day-btn ${state.activeDay === p.day ? "active" : ""}`;
-        b.innerHTML = `<span class="d-num">DAY ${p.day}</span><span class="d-name">${p.short}</span>`;
-        b.onclick = () => { state.activeDay = p.day; save(); renderDay(); renderWeightProgress(); };
-        tabs.appendChild(b);
-      });
-
-      const prog = PROGRAM.find(p => p.day === state.activeDay);
-      document.getElementById("dayTitle").textContent = prog.title;
-      document.getElementById("daySub").textContent = prog.sub;
-
-      // Warmup & Cooldown
-      renderPhaseList("warmupBox", `d${prog.day}_w`, prog.warmup);
-      renderPhaseList("cooldownBox", `d${prog.day}_c`, prog.cooldown);
-
-      // Exercises
-      const exBox = document.getElementById("exercisesBox");
-      exBox.innerHTML = "";
-      prog.exercises.forEach(ex => {
-        const card = document.createElement("section");
-        card.className = "ex-card";
-
-        let setsHtml = "";
-        for (let s = 1; s <= ex.sets; s++) {
-          const key = `${ex.id}_s${s}`;
-          const savedSet = state.sets[key] || { done: false, reps: ex.defReps, wt: ex.defWt };
-          setsHtml += `
-            <div class="set-row ${savedSet.done ? "done" : ""}" data-key="${key}" data-rest="${ex.rest}">
-              <label class="set-check-label">
-                <input type="checkbox" ${savedSet.done ? "checked" : ""} />
-                SET ${s}
-              </label>
-              <div class="input-wrap">
-                <input type="text" class="rep-in" value="${savedSet.reps}" />
-                <span>REPS</span>
-              </div>
-              <div class="input-wrap">
-                <input type="text" class="wt-in" value="${savedSet.wt}" />
-                <span>WT</span>
-              </div>
-              <button class="set-rest-btn" type="button" onclick="startTimer(${ex.rest})">⏱ ${ex.rest}s</button>
-            </div>
-          `;
-        }
-
-        card.innerHTML = `
-          <div class="ex-top">
-            <div>
-              <div class="ex-name">${ex.name}</div>
-              <div class="ex-cue">${ex.cue}</div>
-            </div>
-            <span class="equip-tag">${ex.equip}</span>
-          </div>
-          <div class="sets-list">${setsHtml}</div>
-        `;
-
-        card.querySelectorAll(".set-row").forEach(row => {
-          const key = row.dataset.key;
-          const restSec = parseInt(row.dataset.rest, 10);
-          const cb = row.querySelector('input[type="checkbox"]');
-          const repIn = row.querySelector(".rep-in");
-          const wtIn = row.querySelector(".wt-in");
-
-          const updateSet = () => {
-            state.sets[key] = { done: cb.checked, reps: repIn.value, wt: wtIn.value };
-            row.classList.toggle("done", cb.checked);
-            save();
-          };
-          cb.addEventListener("change", () => {
-            updateSet();
-            if (cb.checked && state.autoTimer) startTimer(restSec);
-          });
-          repIn.addEventListener("input", updateSet);
-          wtIn.addEventListener("input", updateSet);
-        });
-
-        exBox.appendChild(card);
-      });
-    }
-
-    function renderPhaseList(elId, prefix, items) {
-      const box = document.getElementById(elId);
-      box.innerHTML = "";
-      items.forEach((txt, idx) => {
-        const key = `${prefix}_${idx}`;
-        const checked = !!state.phases[key];
-        const label = document.createElement("label");
-        label.className = `phase-item ${checked ? "done" : ""}`;
-        label.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /><span>${txt}</span>`;
-        label.querySelector("input").addEventListener("change", (e) => {
-          state.phases[key] = e.target.checked;
-          label.classList.toggle("done", e.target.checked);
-          save();
-        });
-        box.appendChild(label);
-      });
-    }
-
-    // Clear checks for current day
-    document.getElementById("resetChecksBtn").addEventListener("click", () => {
-      const prog = PROGRAM.find(p => p.day === state.activeDay);
-      prog.exercises.forEach(ex => {
-        for (let s = 1; s <= ex.sets; s++) {
-          const k = `${ex.id}_s${s}`;
-          if (state.sets[k]) state.sets[k].done = false;
-        }
-      });
-      Object.keys(state.phases).forEach(k => {
-        if (k.startsWith(`d${prog.day}_`)) state.phases[k] = false;
-      });
-      save();
-      renderDay();
-    });
-
-    // History
-    function renderHistory() {
-      const list = document.getElementById("historyList");
-      list.innerHTML = state.history.slice(0, 12).map(h => `
-        <div class="history-item">
-          <span>${h.date} · ${h.label}</span>
-          <span>${h.weight} kg · L${h.fatigue}${h.note ? " · " + h.note : ""}</span>
+  <!-- Swap / Customize Exercise Modal -->
+  <div id="swap-modal" class="modal hidden">
+    <div class="modal-backdrop" id="swap-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="mono-eyebrow">CUSTOMIZE // SWAP EXERCISE</span>
+          <h3>ปรับเปลี่ยนท่าให้เข้ากับตัวเอง</h3>
         </div>
-      `).join("");
-    }
+        <button type="button" id="btn-close-swap" class="btn-ghost-xs">✕</button>
+      </div>
+      <form id="swap-form">
+        <input type="hidden" id="swap-ex-id" />
+        <div class="form-group">
+          <label for="swap-preset">เลือกท่าทดแทนที่แนะนำ (หรือพิมพ์เองด้านล่าง)</label>
+          <select id="swap-preset">
+            <option value="">-- เลือกท่าทดแทนยอดนิยม --</option>
+            <option value="Chest-Supported Incline Row|dumbbell|นอนคว่ำบนม้านั่งเอียง ดึงด้วยหลังล้วนๆ เซฟนิ้วและหลังล่าง">Chest-Supported Incline Row (เน้นหลังล้วนๆ)</option>
+            <option value="Single-Arm Dumbbell Row (ค้ำม้านั่ง)|dumbbell|ดึงศอกขึ้นหาสะโพก โฟกัสปีกทีละข้าง">Single-Arm Dumbbell Row (ค้ำม้านั่ง)</option>
+            <option value="Yellow Band-Assisted Pull-up|bodyweight|คล้องยางยืดสีเหลืองช่วยลดน้ำหนักตัว โฟกัสปีกได้เต็มที่">Yellow Band-Assisted Pull-up (ยางยืดช่วย)</option>
+            <option value="Yellow Band Lat Pulldown / Row|band|ผูกยางยืดกับบาร์บน ดึงลงเน้นบีบปีกไม่โหลดนิ้ว">Yellow Band Lat Pulldown / Row</option>
+            <option value="Captain's Chair Leg Raise (ค้ำศอก)|bodyweight|ค้ำศอกบน Power Tower เล่นท้องโดยไม่ใช้นิ้ว">Captain's Chair Leg Raise (ค้ำศอก)</option>
+            <option value="Bulgarian Split Squat (ถือดัมเบล)|dumbbell|ปลอดภัยกว่ายกบาร์ข้ามหัว โดนขาเต็มๆ">Bulgarian Split Squat (ถือดัมเบล)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="swap-name">ชื่อท่าใหม่</label>
+          <input type="text" id="swap-name" required />
+        </div>
+        <div class="form-group">
+          <label for="swap-type">ประเภทอุปกรณ์</label>
+          <select id="swap-type">
+            <option value="dumbbell">Dumbbell / Barbell (ระบุแผ่น 1.25/1.5/2 kg)</option>
+            <option value="bodyweight">Bodyweight / Power Tower</option>
+            <option value="band">Yellow Resistance Band</option>
+            <option value="time">จับเวลา (วินาที)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="swap-tip">จุดโฟกัส / โน้ตส่วนตัว</label>
+          <input type="text" id="swap-tip" />
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary-full">บันทึกท่าใหม่ลงตาราง</button>
+          <button type="button" id="btn-reset-ex" class="btn-outline">คืนค่าท่าเดิม</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    function logSession(label, advanceDay) {
-      const now = new Date();
-      const dateStr = now.toLocaleDateString("th-TH", { day: "2-digit", month: "short" });
-      state.history.unshift({
-        date: dateStr,
-        label,
-        weight: (parseFloat(state.weight) || 60).toFixed(1),
-        fatigue: state.fatigue,
-        note: document.getElementById("noteInput").value.trim()
-      });
-      document.getElementById("noteInput").value = "";
-      if (advanceDay) {
-        // Clear current day's checkmarks for next cycle & move to next day
-        document.getElementById("resetChecksBtn").click();
-        state.activeDay = (state.activeDay % 5) + 1;
-      }
-      save();
-      renderDay();
-      renderWeightProgress();
-      renderHistory();
-    }
-
-    document.getElementById("completeDayBtn").addEventListener("click", () => {
-      logSession(`DAY ${state.activeDay}`, true);
-    });
-
-    document.getElementById("restDayBtn").addEventListener("click", () => {
-      logSession(`REST (HOLD DAY ${state.activeDay})`, false);
-    });
-
-    // Rest Timer + Web Audio Beep
-    let timerSec = 60;
-    let timerInt = null;
-
-    function updateTimerUI() {
-      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
-      const s = String(timerSec % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
-    }
-
-    function playBeep() {
-      try {
-        const ac = new (window.AudioContext || window.webkitAudioContext)();
-        [0, 0.18, 0.36].forEach(delay => {
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = "sine";
-          osc.frequency.value = 880;
-          gain.gain.setValueAtTime(0.25, ac.currentTime + delay);
-          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + delay + 0.14);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(ac.currentTime + delay);
-          osc.stop(ac.currentTime + delay + 0.15);
-        });
-      } catch (e) {}
-    }
-
-    window.startTimer = function(sec) {
-      clearInterval(timerInt);
-      timerSec = sec;
-      const bar = document.getElementById("timerBar");
-      bar.classList.remove("done-flash");
-      bar.classList.add("running");
-      updateTimerUI();
-      timerInt = setInterval(() => {
-        timerSec--;
-        if (timerSec <= 0) {
-          timerSec = 0;
-          clearInterval(timerInt);
-          bar.classList.remove("running");
-          bar.classList.add("done-flash");
-          playBeep();
-          setTimeout(() => bar.classList.remove("done-flash"), 2500);
-        }
-        updateTimerUI();
-      }, 1000);
-    };
-
-    window.addTimer = function(sec) {
-      timerSec += sec;
-      updateTimerUI();
-    };
-
-    window.stopTimer = function() {
-      clearInterval(timerInt);
-      const bar = document.getElementById("timerBar");
-      bar.classList.remove("running", "done-flash");
-      timerSec = 0;
-      updateTimerUI();
-    };
-
-    // Init
-    renderWeightProgress();
-    renderFatigue();
-    renderDay();
-    renderHistory();
-  </script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
