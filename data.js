@@ -52,11 +52,11 @@ window.JLAB_SPLIT = {
     title: 'อกบน + ไหล่ + หน้าแขน',
     isRest: false,
     exercises: [
-      { id: 'd1_inc_press', name: 'Incline Dumbbell / Barbell Press', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 8-10', weakAlert: false, tip: 'ปรับม้านั่งเอียง 30-45° เล่นอกบนให้เต็มที่' },
-      { id: 'd1_inc_fly', name: 'Incline Dumbbell Fly', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'กางศอกกว้าง ยืดอกบนแล้วบีบเข้าหากัน' },
-      { id: 'd1_lat_raise', name: 'Dumbbell Lateral Raise (ไหล่ข้าง)', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 12-15', weakAlert: false, tip: 'ยืนเล่น คุมศอกนำมือ ไม่ยักไหล่' },
-      { id: 'd1_rear_delt', name: 'Bent-Over Rear Delt Fly (ไหล่หลัง)', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'พับตัวขนานพื้น กางแขนออกเน้นไหล่หลัง' },
-      { id: 'd1_curl', name: 'Dumbbell / Barbell Curl (หน้าแขน)', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'ล็อกศอกข้างลำตัว ไม่เหวี่ยงตัว' }
+      { id: 'd1_inc_press', name: 'Incline Dumbbell / Barbell Press', img: 'Incline_Dumbbell_Press', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 8-10', weakAlert: false, tip: 'ปรับม้านั่งเอียง 30-45° เล่นอกบนให้เต็มที่' },
+      { id: 'd1_inc_fly', name: 'Incline Dumbbell Fly', img: 'Incline_Dumbbell_Flyes', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'กางศอกกว้าง ยืดอกบนแล้วบีบเข้าหากัน' },
+      { id: 'd1_lat_raise', name: 'Dumbbell Lateral Raise (ไหล่ข้าง)', img: 'Side_Lateral_Raise', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 12-15', weakAlert: false, tip: 'ยืนเล่น คุมศอกนำมือ ไม่ยักไหล่' },
+      { id: 'd1_rear_delt', name: 'Bent-Over Rear Delt Fly (ไหล่หลัง)', img: 'Seated_Bent-Over_Rear_Delt_Raise', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'พับตัวขนานพื้น กางแขนออกเน้นไหล่หลัง' },
+      { id: 'd1_curl', name: 'Dumbbell / Barbell Curl (หน้าแขน)', img: 'Dumbbell_Bicep_Curl', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'ล็อกศอกข้างลำตัว ไม่เหวี่ยงตัว' }
     ]
   },
   2: {
@@ -64,11 +64,11 @@ window.JLAB_SPLIT = {
     title: 'หลัง (Pull-down) + ท้อง',
     isRest: false,
     exercises: [
-      { id: 'd2_wide_pullup', name: 'Wide-Grip Pull-up (Power Tower)', type: 'bodyweight', unit: 'reps', defaultTarget: '4 × 6-10', weakAlert: true, tip: 'ใช้ยางยืดสีเหลืองคล้องบาร์ช่วยพยุงได้ ถ้านิ้วล้าก่อนโดนหลังให้หยุดแล้วสลับไป Row/Pullover' },
-      { id: 'd2_chinup', name: 'Chin-up / Neutral-Grip Pull-up', type: 'bodyweight', unit: 'reps', defaultTarget: '3 × 8-12', weakAlert: true, tip: 'ดึงศอกลงหาสะโพก หยุดก่อนหมดสภาพ ~1 ครั้ง (อย่าลืมขยับขาตั้งไฟออก)' },
-      { id: 'd2_pullover', name: 'Dumbbell Pullover (บนม้านั่ง)', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'เน้นยืดและดึงด้วยปีก (Lats) โดยไม่โหลดนิ้วเหมือนโหนบาร์' },
-      { id: 'd2_wcrunch', name: 'Weighted Crunch (กอดแผ่นน้ำหนัก)', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'ม้วนกระดูกสันหลังขึ้น เกร็งท้องค้าง 1 วิ' },
-      { id: 'd2_hang_leg', name: 'Hanging Leg Raise (Power Tower)', type: 'bodyweight', unit: 'reps', defaultTarget: '3 × 10-15', weakAlert: true, tip: 'ถ้านิ้วล้าให้สลับมาใช้ Captain\'s Chair (ค้ำศอก) หรือทำพื้นแทน' }
+      { id: 'd2_wide_pullup', name: 'Wide-Grip Pull-up (Power Tower)', img: 'Pullups', type: 'bodyweight', unit: 'reps', defaultTarget: '4 × 6-10', weakAlert: true, tip: 'ใช้ยางยืดสีเหลืองคล้องบาร์ช่วยพยุงได้ ถ้านิ้วล้าก่อนโดนหลังให้หยุดแล้วสลับไป Row/Pullover' },
+      { id: 'd2_chinup', name: 'Chin-up / Neutral-Grip Pull-up', img: 'Chin-Up', type: 'bodyweight', unit: 'reps', defaultTarget: '3 × 8-12', weakAlert: true, tip: 'ดึงศอกลงหาสะโพก หยุดก่อนหมดสภาพ ~1 ครั้ง (อย่าลืมขยับขาตั้งไฟออก)' },
+      { id: 'd2_pullover', name: 'Dumbbell Pullover (บนม้านั่ง)', img: 'Bent-Arm_Dumbbell_Pullover', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'เน้นยืดและดึงด้วยปีก (Lats) โดยไม่โหลดนิ้วเหมือนโหนบาร์' },
+      { id: 'd2_wcrunch', name: 'Weighted Crunch (กอดแผ่นน้ำหนัก)', img: 'Weighted_Crunches', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'ม้วนกระดูกสันหลังขึ้น เกร็งท้องค้าง 1 วิ' },
+      { id: 'd2_hang_leg', name: 'Hanging Leg Raise (Power Tower)', img: 'Hanging_Leg_Raise', type: 'bodyweight', unit: 'reps', defaultTarget: '3 × 10-15', weakAlert: true, tip: 'ถ้านิ้วล้าให้สลับมาใช้ Captain\'s Chair (ค้ำศอก) หรือทำพื้นแทน' }
     ]
   },
   3: {
@@ -76,11 +76,11 @@ window.JLAB_SPLIT = {
     title: 'ขา + ไหล่ข้าง + หลังแขน',
     isRest: false,
     exercises: [
-      { id: 'd3_squat', name: 'Barbell Back Squat / Goblet Squat', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 8-10', weakAlert: false, tip: 'ไม่มี Squat Rack — ถ้ายกบาร์ข้ามหัวลำบาก ให้ใช้ Goblet Squat แทน' },
-      { id: 'd3_rdl', name: 'Barbell / Dumbbell RDL', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 8-10', weakAlert: false, tip: 'พับสะโพกไปด้านหลัง หลังตรง รู้สึกตึงแฮมสตริง' },
-      { id: 'd3_bss', name: 'Bulgarian Split Squat (พาดขาบนม้านั่ง)', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12/ข้าง', weakAlert: false, tip: 'ถือดัมเบล 2 ข้าง ปลอดภัยและโดนขาได้ลึกมาก' },
-      { id: 'd3_seated_lat', name: 'Seated Dumbbell Lateral Raise', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 12-15', weakAlert: false, tip: 'นั่งบนม้านั่งเพื่อตัดแรงเหวี่ยง โดนไหล่ข้างเน้นๆ' },
-      { id: 'd3_tricep', name: 'Overhead Dumbbell Tricep Extension', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'หนีบศอกชิดหู ยืดหลังแขนให้สุด' }
+      { id: 'd3_squat', name: 'Barbell Back Squat / Goblet Squat', img: 'Goblet_Squat', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 8-10', weakAlert: false, tip: 'ไม่มี Squat Rack — ถ้ายกบาร์ข้ามหัวลำบาก ให้ใช้ Goblet Squat แทน' },
+      { id: 'd3_rdl', name: 'Barbell / Dumbbell RDL', img: 'Romanian_Deadlift', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 8-10', weakAlert: false, tip: 'พับสะโพกไปด้านหลัง หลังตรง รู้สึกตึงแฮมสตริง' },
+      { id: 'd3_bss', name: 'Bulgarian Split Squat (พาดขาบนม้านั่ง)', img: 'Split_Squat_with_Dumbbells', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12/ข้าง', weakAlert: false, tip: 'ถือดัมเบล 2 ข้าง ปลอดภัยและโดนขาได้ลึกมาก' },
+      { id: 'd3_seated_lat', name: 'Seated Dumbbell Lateral Raise', img: 'Seated_Side_Lateral_Raise', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 12-15', weakAlert: false, tip: 'นั่งบนม้านั่งเพื่อตัดแรงเหวี่ยง โดนไหล่ข้างเน้นๆ' },
+      { id: 'd3_tricep', name: 'Overhead Dumbbell Tricep Extension', img: 'Dumbbell_Tricep_Extension_-Pronated_Grip', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'หนีบศอกชิดหู ยืดหลังแขนให้สุด' }
     ]
   },
   4: {
@@ -96,11 +96,11 @@ window.JLAB_SPLIT = {
     title: 'อกกลาง + ไหล่ + ท้อง',
     isRest: false,
     exercises: [
-      { id: 'd5_flat_press', name: 'Flat Barbell / Dumbbell Bench Press', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 8-10', weakAlert: false, tip: 'ปรับม้านั่งแบนราบ กดสะบักติดเบาะแล้วดัน' },
-      { id: 'd5_flat_fly', name: 'Flat Dumbbell Fly / Weighted Push-up', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'เน้นยืดหน้าอกช่วงล่างสุด' },
-      { id: 'd5_seated_ohp', name: 'Seated Dumbbell Overhead Press', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 8-10', weakAlert: false, tip: 'นั่งพิงม้านั่งตั้งชัน เกร็งท้องไม่แอ่นหลัง' },
-      { id: 'd5_band_lat', name: 'Band + Dumbbell Lateral Raise', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 12-15', weakAlert: false, tip: 'เหยียบยางยืดสีเหลืองยกพร้อมดัมเบล เปลี่ยนมุมแรงต้านคล้าย Cable' },
-      { id: 'd5_crunch', name: 'Decline / Floor Crunch', type: 'bodyweight', unit: 'reps', defaultTarget: '3 × 15-20', weakAlert: false, tip: 'คุมจังหวะขึ้น-ลงช้าๆ' },
+      { id: 'd5_flat_press', name: 'Flat Barbell / Dumbbell Bench Press', img: 'Dumbbell_Bench_Press', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 8-10', weakAlert: false, tip: 'ปรับม้านั่งแบนราบ กดสะบักติดเบาะแล้วดัน' },
+      { id: 'd5_flat_fly', name: 'Flat Dumbbell Fly / Weighted Push-up', img: 'Dumbbell_Flyes', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'เน้นยืดหน้าอกช่วงล่างสุด' },
+      { id: 'd5_seated_ohp', name: 'Seated Dumbbell Overhead Press', img: 'Dumbbell_Shoulder_Press', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 8-10', weakAlert: false, tip: 'นั่งพิงม้านั่งตั้งชัน เกร็งท้องไม่แอ่นหลัง' },
+      { id: 'd5_band_lat', name: 'Band + Dumbbell Lateral Raise', img: 'Side_Lateral_Raise', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 12-15', weakAlert: false, tip: 'เหยียบยางยืดสีเหลืองยกพร้อมดัมเบล เปลี่ยนมุมแรงต้านคล้าย Cable' },
+      { id: 'd5_crunch', name: 'Decline / Floor Crunch', img: 'Weighted_Crunches', type: 'bodyweight', unit: 'reps', defaultTarget: '3 × 15-20', weakAlert: false, tip: 'คุมจังหวะขึ้น-ลงช้าๆ' },
       { id: 'd5_cap_chair', name: 'Captain\'s Chair Leg Raise (ค้ำศอก)', type: 'bodyweight', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'ค้ำศอกบน Power Tower ไม่ใช้แรงนิ้ว! (ขยับขาตั้งไฟออกก่อน)' }
     ]
   },
@@ -109,12 +109,12 @@ window.JLAB_SPLIT = {
     title: 'หลัง (Row 3 มุม) + แขน + ท้อง',
     isRest: false,
     exercises: [
-      { id: 'd6_bb_row', name: 'Bent-Over Barbell Row', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 8-10', weakAlert: false, tip: 'ดึงบาร์เข้าหาสะดือ บีบสะบัก' },
-      { id: 'd6_sa_row', name: 'Single-Arm Dumbbell Row (ค้ำม้านั่ง)', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12/ข้าง', weakAlert: false, tip: 'ดึงศอกขึ้นหาสะโพก เน้นหลังล้วนๆ เซฟนิ้ว' },
-      { id: 'd6_chest_row', name: 'Chest-Supported Incline Row', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'นอนคว่ำบนม้านั่งเอียง เซฟหลังล่าง + โดนหลังกลางเต็มๆ!' },
-      { id: 'd6_hammer', name: 'Hammer Curl (หน้าแขน)', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'ช่วยเสริมความแข็งแรง Forearm ไปในตัว' },
-      { id: 'd6_skull', name: 'Dumbbell Skull Crusher (นอนม้านั่ง)', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'คุมศอกนิ่ง พับเฉพาะข้อศอก' },
-      { id: 'd6_wcrunch', name: 'Weighted Floor Crunch', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'กอดแผ่นน้ำหนักแล้วม้วนท้อง' },
+      { id: 'd6_bb_row', name: 'Bent-Over Barbell Row', img: 'Bent_Over_Barbell_Row', type: 'dumbbell', unit: 'reps', defaultTarget: '4 × 8-10', weakAlert: false, tip: 'ดึงบาร์เข้าหาสะดือ บีบสะบัก' },
+      { id: 'd6_sa_row', name: 'Single-Arm Dumbbell Row (ค้ำม้านั่ง)', img: 'One-Arm_Dumbbell_Row', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12/ข้าง', weakAlert: false, tip: 'ดึงศอกขึ้นหาสะโพก เน้นหลังล้วนๆ เซฟนิ้ว' },
+      { id: 'd6_chest_row', name: 'Chest-Supported Incline Row', img: 'Bent_Over_Two-Dumbbell_Row', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'นอนคว่ำบนม้านั่งเอียง เซฟหลังล่าง + โดนหลังกลางเต็มๆ!' },
+      { id: 'd6_hammer', name: 'Hammer Curl (หน้าแขน)', img: 'Hammer_Curls', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'ช่วยเสริมความแข็งแรง Forearm ไปในตัว' },
+      { id: 'd6_skull', name: 'Dumbbell Skull Crusher (นอนม้านั่ง)', img: 'Lying_Dumbbell_Tricep_Extension', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 10-12', weakAlert: false, tip: 'คุมศอกนิ่ง พับเฉพาะข้อศอก' },
+      { id: 'd6_wcrunch', name: 'Weighted Floor Crunch', img: 'Weighted_Crunches', type: 'dumbbell', unit: 'reps', defaultTarget: '3 × 12-15', weakAlert: false, tip: 'กอดแผ่นน้ำหนักแล้วม้วนท้อง' },
       { id: 'd6_hang_raise', name: 'Hanging Knee / Leg Raise', type: 'bodyweight', unit: 'reps', defaultTarget: '3 × 10-15', weakAlert: true, tip: 'ถ้านิ้วล้าจากท่า Row แล้ว ให้เปลี่ยนเป็นค้ำศอก (Captain\'s Chair) แทน' }
     ]
   },
@@ -149,6 +149,29 @@ window.formatPlates = function formatPlates(plates) {
   if (p15 > 0) parts.push(`${p15}×1.5kg`);
   if (p125 > 0) parts.push(`${p125}×1.25kg`);
   return parts.length ? `${total} kg/ข้าง (${parts.join(' + ')})` : '0 kg/ข้าง (ไม่มีแผ่น)';
+};
+
+window.solvePlates = function solvePlates(targetTotalKg, barKg = 0) {
+  const targetSide = Math.max(0, (Number(targetTotalKg) - Number(barKg)) / 2);
+  let best = null;
+  let bestDiff = Infinity;
+  let bestCount = Infinity;
+
+  for (let p2 = 0; p2 <= 6; p2++) {
+    for (let p15 = 0; p15 <= 6; p15++) {
+      for (let p125 = 0; p125 <= 6; p125++) {
+        const side = +(p2 * 2 + p15 * 1.5 + p125 * 1.25).toFixed(3);
+        const diff = Math.abs(side - targetSide);
+        const count = p2 + p15 + p125;
+        if (diff < bestDiff - 1e-6 || (Math.abs(diff - bestDiff) < 1e-6 && count < bestCount)) {
+          bestDiff = diff;
+          bestCount = count;
+          best = { p2, p15, p125, side, total: +(side * 2 + Number(barKg)).toFixed(2) };
+        }
+      }
+    }
+  }
+  return best || { p2: 0, p15: 0, p125: 0, side: 0, total: Number(barKg) };
 };
 
 window.calcTargetHint = function calcTargetHint(ex, lastRecord) {

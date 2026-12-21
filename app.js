@@ -136,12 +136,35 @@
   }
 
   function selectDay(dayKey) {
+    if (dayKey === 'mvw' && state.activeDay !== 'mvw') {
+      state.mvwSourceDay = state.activeDay;
+    }
     state.activeDay = dayKey;
     if (state.currentSession.day !== dayKey) {
       state.currentSession = { day: dayKey, date: todayISO(), startedAt: null, logs: {} };
     }
     saveState();
     renderAll();
+  }
+
+  function getActiveSplit() {
+    if (state.activeDay === 'mvw') {
+      const srcDay = state.mvwSourceDay || '1';
+      const srcSplit = window.JLAB_SPLIT[srcDay];
+      if (srcSplit && !srcSplit.isRest) {
+        return {
+          code: `MVW // LIGHT DAY ${srcDay}`,
+          title: `เล่นเบาๆ ของ Day ${srcDay} (จบแล้วค้าง Day ${srcDay} ไว้ซ้ำพรุ่งนี้)`,
+          isRest: false,
+          exercises: srcSplit.exercises.slice(0, 2).map((e) => ({
+            ...e,
+            defaultTarget: '2 × เบาๆ (MVW)'
+          }))
+        };
+      }
+      return window.JLAB_SPLIT.mvw;
+    }
+    return window.JLAB_SPLIT[state.activeDay] || window.JLAB_SPLIT['5'];
   }
 
   function getResolvedExercise(ex) {
@@ -152,7 +175,7 @@
 
   // --- Render Exercises ---
   function renderExercises() {
-    const split = window.JLAB_SPLIT[state.activeDay] || window.JLAB_SPLIT['5'];
+    const split = getActiveSplit();
     document.getElementById('active-day-code').textContent = split.code;
     document.getElementById('active-day-title').textContent = split.title;
 
@@ -202,9 +225,23 @@
           </div>
         </div>
         <p class="ex-tip">💡 ${ex.tip}</p>
+        ${ex.img ? `
+          <div class="ex-photo-strip hidden" id="photos-${ex.id}">
+            <div class="ex-photo-box">
+              <img loading="lazy" src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/${ex.img}/0.jpg" alt="${ex.name} start" onerror="this.closest('.ex-photo-strip').classList.add('hidden')" />
+              <span class="ex-photo-tag">START</span>
+            </div>
+            <div class="ex-photo-box">
+              <img loading="lazy" src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/${ex.img}/1.jpg" alt="${ex.name} end" />
+              <span class="ex-photo-tag">END</span>
+            </div>
+          </div>` : ''}
         ${setsHtml}
         <div class="ex-actions">
           <button type="button" class="btn-primary-sm btn-log-ex" data-ex-id="${ex.id}">+ บันทึกเซต</button>
+          ${ex.img ? `<button type="button" class="btn-outline btn-photo-ex" data-ex-id="${ex.id}">📷 รูปท่า</button>` : ''}
+          <a class="btn-outline" style="text-decoration:none; display:inline-flex; align-items:center;" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' proper form')}" target="_blank" rel="noopener">▶ คลิป</a>
+          <button type="button" class="btn-ghost-xs btn-copy-ex" data-ex-name="${ex.name}">📋 ก๊อปชื่อ</button>
           <button type="button" class="btn-outline btn-ask-ex" data-ex-id="${ex.id}">ถามโค้ช</button>
           <button type="button" class="btn-ghost-xs btn-swap-ex" data-ex-id="${ex.id}">ปรับท่า</button>
         </div>
@@ -215,6 +252,21 @@
 
     listEl.querySelectorAll('.btn-log-ex').forEach((btn) => {
       btn.addEventListener('click', () => openLogModal(btn.dataset.exId));
+    });
+    listEl.querySelectorAll('.btn-photo-ex').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const strip = document.getElementById(`photos-${btn.dataset.exId}`);
+        if (strip) strip.classList.toggle('hidden');
+      });
+    });
+    listEl.querySelectorAll('.btn-copy-ex').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.exName);
+          btn.textContent = '✓ ก๊อปแล้ว';
+          setTimeout(() => { btn.textContent = '📋 ก๊อปชื่อ'; }, 1200);
+        } catch (e) {}
+      });
     });
     listEl.querySelectorAll('.btn-ask-ex').forEach((btn) => {
       btn.addEventListener('click', () => askCoachAboutExercise(btn.dataset.exId));
@@ -286,7 +338,10 @@
     document.getElementById('m-p2').textContent = modalPlates.p2;
     document.getElementById('m-p15').textContent = modalPlates.p15;
     document.getElementById('m-p125').textContent = modalPlates.p125;
-    document.getElementById('modal-plate-summary').textContent = window.formatPlates(modalPlates);
+    const barKg = parseFloat(document.getElementById('calc-bar-kg')?.value || 1) || 0;
+    const sideKg = +(modalPlates.p2 * 2 + modalPlates.p15 * 1.5 + modalPlates.p125 * 1.25).toFixed(2);
+    const totalKg = +(sideKg * 2 + barKg).toFixed(2);
+    document.getElementById('modal-plate-summary').textContent = `${window.formatPlates(modalPlates)} · รวมแกน ${totalKg} kg`;
   }
 
   function saveSetFromModal(andAskCoach) {
@@ -369,6 +424,9 @@
       logsCount: keys.reduce((acc, k) => acc + logs[k].length, 0)
     });
 
+    if (state.activeDay === 'mvw' && state.mvwSourceDay) {
+      state.activeDay = state.mvwSourceDay;
+    }
     state.currentSession = { day: state.activeDay, date: today, startedAt: null, logs: {} };
     saveState();
     renderAll();
@@ -421,7 +479,7 @@
   }
 
   function buildWorkoutContextText() {
-    const split = window.JLAB_SPLIT[state.activeDay] || window.JLAB_SPLIT['5'];
+    const split = getActiveSplit();
     const todayLines = split.exercises.map((ex) => {
       const todaySets = state.currentSession.logs[ex.id] || [];
       const last = state.lastByExercise[ex.id];
@@ -569,7 +627,18 @@
     document.getElementById('calc-p2').textContent = calcPlates.p2;
     document.getElementById('calc-p15').textContent = calcPlates.p15;
     document.getElementById('calc-p125').textContent = calcPlates.p125;
-    document.getElementById('calc-total').textContent = window.formatPlates(calcPlates);
+    const barKg = parseFloat(document.getElementById('calc-bar-kg')?.value || 1) || 0;
+    const sideKg = +(calcPlates.p2 * 2 + calcPlates.p15 * 1.5 + calcPlates.p125 * 1.25).toFixed(2);
+    const totalKg = +(sideKg * 2 + barKg).toFixed(2);
+    document.getElementById('calc-total').textContent = `${window.formatPlates(calcPlates)} · รวมแกน ${totalKg} kg`;
+  }
+
+  function solveAndApplyCalc() {
+    const target = parseFloat(document.getElementById('calc-target-kg').value || 0);
+    const bar = parseFloat(document.getElementById('calc-bar-kg').value || 0);
+    const solved = window.solvePlates(target, bar);
+    calcPlates = { p2: solved.p2, p15: solved.p15, p125: solved.p125 };
+    renderCalcPlates();
   }
 
   function renderHistory() {
@@ -685,6 +754,16 @@
     });
 
     // Quick Calc in Setup tab
+    document.getElementById('calc-target-kg').addEventListener('input', solveAndApplyCalc);
+    document.getElementById('calc-bar-kg').addEventListener('input', solveAndApplyCalc);
+    document.getElementById('modal-target-kg').addEventListener('input', (e) => {
+      const target = parseFloat(e.target.value || 0);
+      const bar = parseFloat(document.getElementById('calc-bar-kg')?.value || 1) || 0;
+      const solved = window.solvePlates(target, bar);
+      modalPlates = { p2: solved.p2, p15: solved.p15, p125: solved.p125 };
+      renderModalPlates();
+    });
+
     document.querySelectorAll('.step-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.plate === '2' ? 'p2' : btn.dataset.plate === '1.5' ? 'p15' : 'p125';

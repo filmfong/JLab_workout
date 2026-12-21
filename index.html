@@ -126,9 +126,19 @@
         <div class="card">
           <div class="card-head">
             <span class="mono-eyebrow">EQUIPMENT // PLATE BUILDER</span>
-            <h3>ตัวช่วยจัดแผ่นดัมเบล (ต่อข้าง)</h3>
+            <h3>ตัวช่วยจัดแผ่นดัมเบล (กรอก กก. ที่อยากเล่น)</h3>
           </div>
-          <p class="muted-sm">แผ่นที่มี: <code>1.25 kg</code> · <code>1.5 kg</code> · <code>2 kg</code> (ปรับรวมเป็น กก./ข้าง)</p>
+          <p class="muted-sm">กรอกน้ำหนักรวมที่อยากถือ (1 อัน) ระบบจะคำนวณแผ่น <code>2</code> / <code>1.5</code> / <code>1.25 kg</code> ต่อด้านให้อัตโนมัติ</p>
+          <div class="modal-row" style="margin-bottom: 12px;">
+            <div class="form-group">
+              <label for="calc-target-kg">อยากเล่นกี่ กก. (รวม 1 อัน)</label>
+              <input type="number" id="calc-target-kg" step="0.25" min="0" value="7.5" />
+            </div>
+            <div class="form-group">
+              <label for="calc-bar-kg">น้ำหนักแกนเปล่า (กก.)</label>
+              <input type="number" id="calc-bar-kg" step="0.25" min="0" value="1" />
+            </div>
+          </div>
           <div class="plate-calc-grid">
             <div class="plate-stepper">
               <span>2.0 kg</span>
@@ -246,7 +256,13 @@
 
         <!-- Dumbbell Plate Selector (shown only for dumbbell exercises) -->
         <div id="modal-plate-section" class="modal-section hidden">
-          <label class="section-label">จัดแผ่นน้ำหนักต่อข้าง (1.25 / 1.5 / 2 kg)</label>
+          <label class="section-label">จัดแผ่นน้ำหนัก (กรอก กก. หรือกดปรับแผ่นต่อด้าน)</label>
+          <div class="modal-row" style="margin-bottom: 8px;">
+            <div class="form-group">
+              <label for="modal-target-kg">อยากเล่นกี่ กก. (รวมแกน)</label>
+              <input type="number" id="modal-target-kg" step="0.25" min="0" placeholder="เช่น 7.5" />
+            </div>
+          </div>
           <div class="plate-calc-grid compact">
             <div class="plate-stepper">
               <span>2 kg</span>
