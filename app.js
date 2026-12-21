@@ -135,11 +135,15 @@
     updateSessionElapsedUI();
   }
 
+  let focusMode = true;
+  let focusIndex = 0;
+
   function selectDay(dayKey) {
     if (dayKey === 'mvw' && state.activeDay !== 'mvw') {
       state.mvwSourceDay = state.activeDay;
     }
     state.activeDay = dayKey;
+    focusIndex = 0;
     if (state.currentSession.day !== dayKey) {
       state.currentSession = { day: dayKey, date: todayISO(), startedAt: null, logs: {} };
     }
@@ -182,7 +186,21 @@
     const listEl = document.getElementById('exercise-list');
     listEl.innerHTML = '';
 
-    split.exercises.forEach((rawEx) => {
+    const totalEx = split.exercises.length;
+    if (focusIndex >= totalEx) focusIndex = Math.max(0, totalEx - 1);
+
+    const focusNav = document.getElementById('focus-nav-controls');
+    const toggleFocusBtn = document.getElementById('btn-toggle-focus');
+    if (focusNav && toggleFocusBtn) {
+      focusNav.classList.toggle('hidden', !focusMode || totalEx <= 1);
+      toggleFocusBtn.textContent = focusMode ? 'ดูทั้งหมด' : 'โหมดทีละท่า';
+      document.getElementById('focus-counter').textContent = `ท่าที่ ${focusIndex + 1} / ${totalEx}`;
+      document.getElementById('btn-prev-ex').disabled = focusIndex === 0;
+      document.getElementById('btn-next-ex').disabled = focusIndex >= totalEx - 1;
+    }
+
+    const visibleExercises = focusMode ? [split.exercises[focusIndex]].filter(Boolean) : split.exercises;
+    visibleExercises.forEach((rawEx) => {
       const ex = getResolvedExercise(rawEx);
       const last = state.lastByExercise[ex.id];
       const todayLogs = state.currentSession.logs[ex.id] || [];
@@ -237,13 +255,15 @@
             </div>
           </div>` : ''}
         ${setsHtml}
-        <div class="ex-actions">
-          <button type="button" class="btn-primary-sm btn-log-ex" data-ex-id="${ex.id}">+ บันทึกเซต</button>
-          ${ex.img ? `<button type="button" class="btn-outline btn-photo-ex" data-ex-id="${ex.id}">📷 รูปท่า</button>` : ''}
-          <a class="btn-outline" style="text-decoration:none; display:inline-flex; align-items:center;" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' proper form')}" target="_blank" rel="noopener">▶ คลิป</a>
-          <button type="button" class="btn-ghost-xs btn-copy-ex" data-ex-name="${ex.name}">📋 ก๊อปชื่อ</button>
-          <button type="button" class="btn-outline btn-ask-ex" data-ex-id="${ex.id}">ถามโค้ช</button>
-          <button type="button" class="btn-ghost-xs btn-swap-ex" data-ex-id="${ex.id}">ปรับท่า</button>
+        <div class="ex-actions" style="flex-direction:column; align-items:stretch;">
+          <button type="button" class="btn-primary-sm btn-log-ex btn-log-hero" data-ex-id="${ex.id}">+ บันทึกเซตนี้</button>
+          <div class="ex-actions-secondary">
+            ${ex.img ? `<button type="button" class="btn-outline btn-photo-ex" data-ex-id="${ex.id}">📷 รูปท่า</button>` : ''}
+            <a class="btn-outline" style="text-decoration:none; display:inline-flex; align-items:center;" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' proper form')}" target="_blank" rel="noopener">▶ คลิป</a>
+            <button type="button" class="btn-ghost-xs btn-copy-ex" data-ex-name="${ex.name}">📋 ก๊อปชื่อ</button>
+            <button type="button" class="btn-outline btn-ask-ex" data-ex-id="${ex.id}">ถามโค้ช</button>
+            <button type="button" class="btn-ghost-xs btn-swap-ex" data-ex-id="${ex.id}">ปรับท่า</button>
+          </div>
         </div>
       `;
 
@@ -681,6 +701,17 @@
     });
 
     document.getElementById('btn-mvw').addEventListener('click', () => selectDay('mvw'));
+    document.getElementById('btn-prev-ex').addEventListener('click', () => {
+      if (focusIndex > 0) { focusIndex--; renderExercises(); }
+    });
+    document.getElementById('btn-next-ex').addEventListener('click', () => {
+      const split = getActiveSplit();
+      if (focusIndex < split.exercises.length - 1) { focusIndex++; renderExercises(); }
+    });
+    document.getElementById('btn-toggle-focus').addEventListener('click', () => {
+      focusMode = !focusMode;
+      renderExercises();
+    });
     document.getElementById('btn-finish-session').addEventListener('click', finishSession);
     document.getElementById('btn-session-timer').addEventListener('click', () => {
       if (state.currentSession.startedAt) {
